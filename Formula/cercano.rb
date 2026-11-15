@@ -1,51 +1,35 @@
-# Release template, not a publishable formula until all placeholders are filled.
-# Use a signed/notarized two-binary archive that includes restart-after-upgrade.
+# Non-publishing package-definition fixture; runtime/migration acceptance pending.
 class Cercano < Formula
-  desc "AI-powered development tool with local/cloud model routing"
+  desc "Cercano CLI and agent convenience dependencies"
   homepage "https://github.com/cercano-ai/Cercano"
-  url "https://github.com/cercano-ai/Cercano/releases/download/v0.25.2/cercano-0.25.2-darwin-arm64.tar.gz"
-  version "0.25.2"
-  sha256 "e57b4ff87d23241588df64e6f106b087775bb6c8939611fc9c540e907efef664"
+  url "https://github.com/cercano-ai/Cercano/releases/download/v0.27.0/cercano-0.27.0-darwin-arm64.tar.gz"
+  version "0.27.0"
+  sha256 "18c68ccc69662da6d18b8017a3eba7eaebc67e057065b90bb66deba2838d2aa0"
   license "MIT"
 
-  # Monterey is macOS 12, the deployment target the binaries are built against.
-  # Homebrew refuses installation on older systems and on Intel rather than
-  # letting a user install binaries that cannot run.
   depends_on macos: :monterey
   depends_on arch: :arm64
 
-  def install
-    bin.install "bin/cercano", "bin/cercano-cli"
-  end
+  # Coordinated release set, not an atomic upgrade or an exact-version lock.
+  depends_on "cercano-agent"
+  depends_on "cercano-cli"
 
-  # Homebrew invokes this after installing/linking the new keg. Never restart
-  # from install itself: a download/unpack/install failure must leave the old
-  # agent alone. The coordinator is a no-op when no owned agent is running.
-  def post_install
-    system bin/"cercano", "restart-after-upgrade"
+  def install
+    # Keep the keg nonempty without owning commands or runtime resources.
+    pkgshare.install "README.txt"
   end
 
   def caveats
     <<~EOS
-      Start the terminal client with cercano-cli.
-      A successful upgrade restarts an existing agent after draining work.
-      An absent agent is not started by installation or upgrade.
-      If post-install restart fails, inspect the reported error and agent logs.
-      Retry with: #{bin}/cercano restart-after-upgrade
-      Manual restart from an attached client: /restart-agent
+      Package-definition fixture only; not release-ready.
+      Agent owns cercano; client owns cercano-cli. No bundled llama runtime.
+      Old-monolith migration and partial upgrades require native acceptance.
+      Installation does not start, stop, or restart an agent.
     EOS
   end
 
-  # Runs with no credentials, no model downloads and no network, so every
-  # command here must work offline. Each binary prints its own name, verified
-  # against real builds.
-  #
-  # Deliberately does NOT invoke `restart-after-upgrade` without --help: that
-  # command acts on a running agent, and `brew test` must not restart the
-  # user's agent as a side effect.
   test do
-    assert_match "cercano v#{version}", shell_output("#{bin}/cercano --version")
-    assert_match "cercano-cli v#{version}", shell_output("#{bin}/cercano-cli --version")
-    assert_match "Usage:", shell_output("#{bin}/cercano restart-after-upgrade --help")
+    assert_predicate Formula["cercano-agent"].opt_bin/"cercano", :executable?
+    assert_predicate Formula["cercano-cli"].opt_bin/"cercano-cli", :executable?
   end
 end
