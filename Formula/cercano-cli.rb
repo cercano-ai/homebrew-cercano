@@ -5,7 +5,7 @@ class CercanoCli < Formula
   url "https://github.com/cercano-ai/Cercano/releases/download/v0.27.0/cercano-0.27.0-darwin-arm64.tar.gz"
   version "0.27.0"
   sha256 "18c68ccc69662da6d18b8017a3eba7eaebc67e057065b90bb66deba2838d2aa0"
-  license "MIT"
+  license "Apache-2.0"
 
   depends_on macos: :monterey
   depends_on arch: :arm64
