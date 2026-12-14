@@ -2,9 +2,9 @@
 class CercanoCli < Formula
   desc "Cercano remote-capable command-line client"
   homepage "https://github.com/cercano-ai/Cercano"
-  url "https://github.com/cercano-ai/Cercano/releases/download/v0.29.1/cercano-0.29.1-darwin-arm64.tar.gz"
-  version "0.29.1"
-  sha256 "51048b1a2f63d1cc9b9c61a0f1c004d3050b09ce9afb9d13fc08a89cafaaf98e"
+  url "https://github.com/cercano-ai/Cercano/releases/download/v0.30.0/cercano-0.30.0-darwin-arm64.tar.gz"
+  version "0.30.0"
+  sha256 "d244d532953bf43cdb1c2e86b10814c8d940143398827cc44ba953983b71de22"
   license "Apache-2.0"
 
   depends_on macos: :monterey
