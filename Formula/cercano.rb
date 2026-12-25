@@ -1,9 +1,9 @@
 class Cercano < Formula
   desc "Cercano CLI and agent convenience dependencies"
   homepage "https://github.com/cercano-ai/Cercano"
-  url "https://github.com/cercano-ai/Cercano/releases/download/v0.31.0/cercano-0.31.0-darwin-arm64.tar.gz"
-  version "0.31.0"
-  sha256 "ac8c1142377988ddfc234d6ca96c40eb35a00c6c86e4a7457c9199db1db6221b"
+  url "https://github.com/cercano-ai/Cercano/releases/download/v0.32.0/cercano-0.32.0-darwin-arm64.tar.gz"
+  version "0.32.0"
+  sha256 "f507187f5b4da31bb41a683c126a88c7dc3b14a15b61502887d9583f865e7123"
   license "Apache-2.0"
 
   depends_on macos: :monterey
